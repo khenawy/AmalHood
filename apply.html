@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest application | Amalhood Hotel Living</title>
+  <meta name="description" content="Apply for a furnished hotel home with Amalhood — personal details, stay details, and guest verification.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="site-top">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="logo">Amal<span>hood</span></a>
+        <nav class="nav-main" aria-label="Main">
+          <a href="/stays.html">Browse stays</a>
+          <a href="mailto:info@amalhood.com">Need help?</a>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <main class="request-page">
+    <div class="container request-wrap">
+      <ol class="progress-rail" id="progress"></ol>
+
+      <div class="account-note" id="account-note">
+        <strong>Accounts are coming.</strong>
+        <span>Signing in will soon save your application and let you pick up where you left off. For now your answers are kept on this device as you move through the steps.</span>
+      </div>
+
+      <p class="form-hint" id="no-selection" hidden>
+        You haven't picked a suite yet. <a href="/stays.html">Browse stays</a> and choose one first — it only takes a minute.
+      </p>
+
+      <form id="application" class="request-form" method="POST" action="https://formsubmit.co/info@amalhood.com">
+        <input type="hidden" name="_subject" value="New guest application">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://amalhood.com/application-submitted.html">
+        <input type="hidden" name="_autoresponse" value="Thanks for your application — we have it.
+
+Our team will review your details and let you know as soon as a decision is made. Your stay is subject to guest approval and hotel availability.
+
+If anything changes before then, just reply to this email.
+
+— The Amalhood team">
+        <!-- Bots fill this in; real people never see it. -->
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="reference" id="reference">
+        <input type="hidden" name="estimated_total" id="estimated_total">
+
+        <p class="step-count" id="step-count">Step 1 of 3</p>
+
+        <!-- Step 1 -->
+        <section class="app-step" data-step="1">
+          <h1>Tell us about yourself.</h1>
+          <p class="lead">The basics, so we know who we're placing.</p>
+          <div class="form-grid">
+            <label class="field">
+              <span>Legal first name *</span>
+              <input type="text" name="first_name" required autocomplete="given-name">
+            </label>
+            <label class="field">
+              <span>Legal last name *</span>
+              <input type="text" name="last_name" required autocomplete="family-name">
+            </label>
+            <label class="field">
+              <span>Email address *</span>
+              <input type="email" name="email" required autocomplete="email">
+            </label>
+            <label class="field">
+              <span>Phone number *</span>
+              <input type="tel" name="phone" required autocomplete="tel">
+            </label>
+            <label class="field field--wide">
+              <span>Current residential address *</span>
+              <input type="text" name="address" required autocomplete="street-address">
+            </label>
+            <label class="field">
+              <span>City *</span>
+              <input type="text" name="city" required autocomplete="address-level2">
+            </label>
+            <label class="field">
+              <span>State *</span>
+              <input type="text" name="state" required autocomplete="address-level1" maxlength="2" placeholder="CA">
+            </label>
+            <label class="field">
+              <span>ZIP code *</span>
+              <input type="text" name="zip" required autocomplete="postal-code" inputmode="numeric">
+            </label>
+          </div>
+        </section>
+
+        <!-- Step 2 -->
+        <section class="app-step" data-step="2" hidden>
+          <h1>Tell us about your stay.</h1>
+          <p class="lead">Carried over from the suite you picked — change anything that isn't right.</p>
+          <div class="form-grid">
+            <label class="field">
+              <span>Hotel</span>
+              <input type="text" name="hotel" id="f-hotel" readonly>
+            </label>
+            <label class="field">
+              <span>Room type</span>
+              <input type="text" name="room_type" id="f-room" readonly>
+            </label>
+            <label class="field">
+              <span>Preferred check-in *</span>
+              <input type="date" name="check_in" id="f-checkin" required>
+            </label>
+            <label class="field">
+              <span>Expected check-out</span>
+              <input type="date" name="check_out" id="f-checkout" readonly>
+            </label>
+            <label class="field">
+              <span>Length of stay *</span>
+              <select name="length_of_stay" id="f-months" required></select>
+            </label>
+            <label class="field">
+              <span>Total occupants</span>
+              <input type="number" name="occupants" id="f-occupants" min="1" max="8" readonly>
+            </label>
+            <label class="field">
+              <span>Adults *</span>
+              <input type="number" name="adults" id="f-adults" min="1" max="6" required>
+            </label>
+            <label class="field">
+              <span>Children</span>
+              <input type="number" name="children" id="f-children" min="0" max="6">
+            </label>
+            <label class="field field--wide">
+              <span>Reason for stay (optional)</span>
+              <select name="reason">
+                <option value="">Prefer not to say</option>
+                <option>Long-term accommodation</option>
+                <option>Work or business travel</option>
+                <option>Relocation</option>
+                <option>Home repairs or renovations</option>
+                <option>Insurance-related accommodation</option>
+                <option>Other</option>
+              </select>
+            </label>
+          </div>
+          <dl class="quote" id="summary-quote">
+            <div><dt>Monthly rate</dt><dd id="s-rate">—</dd></div>
+            <div class="quote__total"><dt>Estimated total</dt><dd id="s-total">—</dd></div>
+          </dl>
+        </section>
+
+        <!-- Step 3 -->
+        <section class="app-step" data-step="3" hidden>
+          <h1>Guest Verification.</h1>
+          <p class="lead">To provide a secure and comfortable experience for our guests and hotel partners, Amalhood requires guest verification as part of the application process.</p>
+
+          <div class="verify-grid">
+            <article class="verify-card">
+              <strong>Identity verification</strong>
+              <p>Confirms you are who you say you are, handled directly by our verification partner.</p>
+            </article>
+            <article class="verify-card">
+              <strong>Rental and stay history</strong>
+              <p>A look at previous tenancies and long stays — the same check a furnished rental would run.</p>
+            </article>
+            <article class="verify-card">
+              <strong>Background screening</strong>
+              <p>Run only where local law permits it, and never as the first thing we look at.</p>
+            </article>
+          </div>
+
+          <div class="disclosure" id="disclosure">
+            <h2>Before you continue</h2>
+            <p class="disclosure__placeholder">
+              [ DISCLOSURE PLACEHOLDER — to be completed with counsel before screening goes live.
+              Must include: the Fair Credit Reporting Act summary of rights, written screening
+              criteria, the authorization language the applicant agrees to, what data the screening
+              provider collects and retains, the privacy notice, and the application fee amount with
+              California Civil Code 1950.6 refund terms. ]
+            </p>
+            <label class="check">
+              <input type="checkbox" name="verification_ack" value="Acknowledged" required>
+              I understand that guest verification is part of this application.
+            </label>
+            <p class="disclosure__note">
+              Amalhood does not collect your Social Security number, government ID, or any screening
+              information on this website. When screening goes live, your verification partner collects
+              that directly and securely.
+            </p>
+          </div>
+        </section>
+
+        <div class="form-footer app-nav">
+          <div class="app-nav__buttons">
+            <button type="button" class="btn btn-outline" id="back-btn" hidden>Back</button>
+            <button type="button" class="btn btn-primary" id="next-btn">Continue</button>
+            <button type="submit" class="btn btn-brass" id="submit-btn" hidden>Continue to Secure Screening</button>
+          </div>
+          <p class="form-hint" id="footer-note">Your reservation is subject to guest approval and hotel availability.</p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      &copy; 2026 Amalhood. All rights reserved. &middot;
+      <a href="mailto:info@amalhood.com">info@amalhood.com</a>
+    </div>
+  </footer>
+
+  <script src="/js/booking.js"></script>
+  <script>
+    const progressEl = document.getElementById("progress");
+    const form = document.getElementById("application");
+    const steps = Array.from(document.querySelectorAll(".app-step"));
+    const backBtn = document.getElementById("back-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const submitBtn = document.getElementById("submit-btn");
+    const stepCount = document.getElementById("step-count");
+    const footerNote = document.getElementById("footer-note");
+
+    const selection = loadSelection();
+    let step = 0;
+
+    if (!selection) {
+      document.getElementById("no-selection").hidden = false;
+      form.hidden = true;
+      document.getElementById("account-note").hidden = true;
+    } else {
+      document.getElementById("f-hotel").value = selection.hotelName;
+      document.getElementById("f-room").value = selection.roomName;
+      document.getElementById("f-checkin").value = selection.checkIn;
+      document.getElementById("f-checkout").value = selection.checkOut;
+      document.getElementById("f-adults").value = selection.adults;
+      document.getElementById("f-children").value = selection.children;
+      document.getElementById("f-occupants").value = selection.adults + selection.children;
+
+      const monthSelect = document.getElementById("f-months");
+      monthSelect.innerHTML = STAY_LENGTHS
+        .map((s) => '<option value="' + s.months + '"' + (s.months === selection.months ? " selected" : "") + ">" + s.label + "</option>")
+        .join("");
+
+      document.getElementById("reference").value = makeReference();
+
+      function refreshTotals() {
+        const months = Number(monthSelect.value);
+        const checkIn = document.getElementById("f-checkin").value;
+        selection.months = months;
+        selection.checkIn = checkIn;
+        selection.checkOut = addMonths(checkIn, months);
+        selection.adults = Number(document.getElementById("f-adults").value);
+        selection.children = Number(document.getElementById("f-children").value);
+        selection.total = selection.rate * months;
+
+        document.getElementById("f-checkout").value = selection.checkOut;
+        document.getElementById("f-occupants").value = selection.adults + selection.children;
+        document.getElementById("s-rate").textContent = money(selection.rate);
+        document.getElementById("s-total").textContent = money(selection.total);
+        document.getElementById("estimated_total").value = money(selection.total);
+        saveSelection(selection);
+      }
+
+      ["f-months", "f-checkin", "f-adults", "f-children"].forEach((id) =>
+        document.getElementById(id).addEventListener("change", refreshTotals)
+      );
+      refreshTotals();
+    }
+
+    function show(index) {
+      step = index;
+      steps.forEach((s, i) => (s.hidden = i !== index));
+      stepCount.textContent = "Step " + (index + 1) + " of 3";
+      backBtn.hidden = index === 0;
+      nextBtn.hidden = index === steps.length - 1;
+      submitBtn.hidden = index !== steps.length - 1;
+      footerNote.textContent = index === steps.length - 1
+        ? "Screening is not active yet — this sends your application to our team for review."
+        : "Your reservation is subject to guest approval and hotel availability.";
+      renderProgress(progressEl, index === 2 ? 2 : 1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stepIsValid(index) {
+      const fields = steps[index].querySelectorAll("input, select, textarea");
+      for (const field of fields) {
+        if (!field.checkValidity()) {
+          field.reportValidity();
+          return false;
+        }
+      }
+      return true;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (stepIsValid(step)) show(step + 1);
+    });
+    backBtn.addEventListener("click", () => show(step - 1));
+
+    form.addEventListener("submit", () => {
+      saveApplication({
+        reference: document.getElementById("reference").value,
+        submittedAt: new Date().toISOString(),
+        status: "Application submitted",
+        name: form.first_name.value + " " + form.last_name.value,
+        email: form.email.value,
+        stay: selection
+      });
+    });
+
+    renderProgress(progressEl, 1);
+    show(0);
+  </script>
+</body>
+</html>

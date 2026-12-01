@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse stays | Amalhood Hotel Living</title>
+  <meta name="description" content="Browse furnished hotel homes available for stays of 30 days or more across San Diego, Orange County, Los Angeles, and San Francisco.">
+  <link rel="canonical" href="https://amalhood.com/stays.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="site-top">
+    <div class="soft-launch" role="status">
+      <div class="container soft-launch__inner">
+        <strong>Coming soon</strong>
+        <span>Amalhood is launching soon. These are sample listings — browse to see how it works.</span>
+        <a href="/request.html">Get on the list</a>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="logo">Amal<span>hood</span></a>
+        <nav class="nav-main" aria-label="Main">
+          <a href="/stays.html">Browse stays</a>
+          <a href="/#why">Why hotel living</a>
+          <a href="/#how">How it works</a>
+          <a href="/#about">About</a>
+          <a href="/request.html" class="btn btn-primary">Contact</a>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <main class="stays-page">
+    <div class="container">
+      <header class="request-intro">
+        <p class="eyebrow">Stays of 30 days or more</p>
+        <h1>Find a hotel home</h1>
+        <p class="lead">Furnished suites with the utilities, Wi-Fi, and housekeeping already handled. Browse freely — you only make an account when you decide to apply.</p>
+      </header>
+
+      <p class="sample-note" role="note">
+        <strong>Sample listings.</strong> Amalhood is signing hotel partners now. The properties below show how a real listing will look and behave; rates and availability are illustrative.
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="Filter by area">
+        <button type="button" class="filter-chip is-active" data-market="all">All areas</button>
+        <button type="button" class="filter-chip" data-market="San Diego">San Diego</button>
+        <button type="button" class="filter-chip" data-market="Orange County">Orange County</button>
+        <button type="button" class="filter-chip" data-market="Los Angeles">Los Angeles</button>
+        <button type="button" class="filter-chip" data-market="San Francisco">San Francisco</button>
+      </div>
+
+      <div class="stay-grid" id="stay-grid"></div>
+      <p class="form-hint" id="no-results" hidden>No stays in that area yet — we're adding partners every week.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Amalhood</h4>
+        <p>Furnished hotel homes for residents and organizations.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="/stays.html">Browse stays</a>
+        <a href="/#why">Why hotel living</a>
+        <a href="/#how">How it works</a>
+        <a href="/request.html">Check availability</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:info@amalhood.com">info@amalhood.com</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      &copy; 2026 Amalhood. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="/js/booking.js"></script>
+  <script>
+    const grid = document.getElementById("stay-grid");
+    const empty = document.getElementById("no-results");
+
+    function cardFor(hotel) {
+      const from = Math.min.apply(null, hotel.rooms.map((r) => r.rate));
+      return (
+        '<article class="stay-card">' +
+          '<a class="stay-card__media" href="/stay.html?hotel=' + hotel.id + '">' +
+            '<img src="' + hotel.image + '" alt="Suite interior at ' + hotel.name + '" loading="lazy">' +
+            '<span class="stay-card__flag">Sample listing</span>' +
+          "</a>" +
+          '<div class="stay-card__body">' +
+            '<p class="stay-card__place">' + hotel.neighborhood + ", " + hotel.market + "</p>" +
+            "<h2>" + hotel.name + "</h2>" +
+            "<p>" + hotel.blurb + "</p>" +
+            '<ul class="stay-card__amenities">' +
+              hotel.amenities.slice(0, 3).map((a) => "<li>" + a + "</li>").join("") +
+            "</ul>" +
+            '<div class="stay-card__foot">' +
+              '<p class="stay-card__rate"><strong>' + money(from) + '</strong><span>/ month</span></p>' +
+              '<a class="btn btn-primary" href="/stay.html?hotel=' + hotel.id + '">View suite</a>' +
+            "</div>" +
+            '<p class="stay-card__avail">' + hotel.availability + "</p>" +
+          "</div>" +
+        "</article>"
+      );
+    }
+
+    function render(market) {
+      const list = market === "all" ? HOTELS : HOTELS.filter((h) => h.market === market);
+      grid.innerHTML = list.map(cardFor).join("");
+      empty.hidden = list.length > 0;
+    }
+
+    document.querySelectorAll(".filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("is-active"));
+        chip.classList.add("is-active");
+        render(chip.dataset.market);
+      });
+    });
+
+    render("all");
+  </script>
+</body>
+</html>

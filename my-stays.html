@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Applications &amp; Stays | Amalhood Hotel Living</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="site-top">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="logo">Amal<span>hood</span></a>
+        <nav class="nav-main" aria-label="Main">
+          <a href="/stays.html">Browse stays</a>
+          <a href="mailto:info@amalhood.com">Need help?</a>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <main class="request-page">
+    <div class="container request-wrap">
+      <header class="request-intro">
+        <p class="eyebrow">Your account</p>
+        <h1>My Applications &amp; Stays</h1>
+      </header>
+
+      <p class="sample-note" role="note">
+        <strong>Preview.</strong> Accounts aren't live yet, so this shows the application saved on this
+        device. Once sign-in is in place, your applications will follow you across devices and update
+        as our team reviews them.
+      </p>
+
+      <div id="dashboard"></div>
+
+      <p class="form-hint" id="empty-state" hidden>
+        No applications yet. <a href="/stays.html">Browse stays</a> to get started.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      &copy; 2026 Amalhood. All rights reserved. &middot;
+      <a href="mailto:info@amalhood.com">info@amalhood.com</a>
+    </div>
+  </footer>
+
+  <script src="/js/booking.js"></script>
+  <script>
+    const STATUSES = [
+      "Draft",
+      "Application submitted",
+      "Screening required",
+      "Screening in progress",
+      "Under review",
+      "Additional information required",
+      "Approved",
+      "Awaiting agreement"
+    ];
+
+    const NEXT_STEPS = {
+      "Draft": "Finish your application to send it to our team.",
+      "Application submitted": "Nothing needed from you — we're reviewing your details.",
+      "Screening required": "Watch for a secure verification link by email.",
+      "Screening in progress": "Verification is underway. We'll be in touch when it completes.",
+      "Under review": "Our team and the hotel are confirming your placement.",
+      "Additional information required": "We've emailed you about one missing detail.",
+      "Approved": "Your stay agreement is on its way to sign.",
+      "Not approved": "We've emailed you the details and your options.",
+      "Awaiting agreement": "Review and sign the stay agreement to hold your room."
+    };
+
+    const app = loadApplication();
+    const wrap = document.getElementById("dashboard");
+
+    if (!app) {
+      document.getElementById("empty-state").hidden = false;
+    } else {
+      const stay = app.stay || {};
+      const current = app.status || "Application submitted";
+      const currentIndex = STATUSES.indexOf(current);
+
+      wrap.innerHTML =
+        '<article class="app-card">' +
+          '<div class="app-card__head">' +
+            "<div>" +
+              "<h2>" + (stay.hotelName || "Your stay") + "</h2>" +
+              '<p class="stay-card__place">' + (stay.roomName || "") +
+                (stay.neighborhood ? " &middot; " + stay.neighborhood + ", " + stay.market : "") + "</p>" +
+            "</div>" +
+            '<span class="status-pill">' + current + "</span>" +
+          "</div>" +
+
+          '<dl class="app-facts">' +
+            "<div><dt>Reference</dt><dd>" + (app.reference || "—") + "</dd></div>" +
+            "<div><dt>Check-in</dt><dd>" + prettyDate(stay.checkIn) + "</dd></div>" +
+            "<div><dt>Check-out</dt><dd>" + prettyDate(stay.checkOut) + "</dd></div>" +
+            "<div><dt>Monthly rate</dt><dd>" + (stay.rate ? money(stay.rate) : "—") + "</dd></div>" +
+            "<div><dt>Estimated total</dt><dd>" + (stay.total ? money(stay.total) : "—") + "</dd></div>" +
+            "<div><dt>Reservation</dt><dd>Not yet reserved</dd></div>" +
+            "<div><dt>Payment</dt><dd>Nothing due yet</dd></div>" +
+          "</dl>" +
+
+          '<div class="next-step">' +
+            "<strong>Next step</strong>" +
+            "<p>" + (NEXT_STEPS[current] || "") + "</p>" +
+          "</div>" +
+
+          '<h3 class="app-card__sub">Where you are</h3>' +
+          '<ol class="status-track">' +
+            STATUSES.map((s, i) =>
+              '<li class="' + (i < currentIndex ? "is-done" : i === currentIndex ? "is-current" : "") + '">' + s + "</li>"
+            ).join("") +
+          "</ol>" +
+          '<p class="form-hint">Applications that aren\'t approved are closed out here with an explanation by email.</p>' +
+        "</article>";
+    }
+  </script>
+</body>
+</html>

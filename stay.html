@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suite details | Amalhood Hotel Living</title>
+  <meta name="description" content="Room details, amenities, monthly rate, and availability for furnished hotel living with Amalhood.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="site-top">
+    <div class="soft-launch" role="status">
+      <div class="container soft-launch__inner">
+        <strong>Coming soon</strong>
+        <span>Sample listing — Amalhood is signing hotel partners now.</span>
+        <a href="/stays.html">Back to all stays</a>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="logo">Amal<span>hood</span></a>
+        <nav class="nav-main" aria-label="Main">
+          <a href="/stays.html">Browse stays</a>
+          <a href="/#why">Why hotel living</a>
+          <a href="/#how">How it works</a>
+          <a href="/#about">About</a>
+          <a href="/request.html" class="btn btn-primary">Contact</a>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <main class="stay-page">
+    <div class="container">
+      <ol class="progress-rail" id="progress"></ol>
+
+      <div id="stay-detail"></div>
+
+      <p class="form-hint" id="stay-missing" hidden>
+        We couldn't find that suite. <a href="/stays.html">Browse all stays</a> instead.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Amalhood</h4>
+        <p>Furnished hotel homes for residents and organizations.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="/stays.html">Browse stays</a>
+        <a href="/#why">Why hotel living</a>
+        <a href="/#how">How it works</a>
+        <a href="/request.html">Check availability</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:info@amalhood.com">info@amalhood.com</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      &copy; 2026 Amalhood. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="/js/booking.js"></script>
+  <script>
+    renderProgress(document.getElementById("progress"), 0);
+
+    const params = new URLSearchParams(location.search);
+    const hotel = getHotel(params.get("hotel"));
+    const wrap = document.getElementById("stay-detail");
+
+    if (!hotel) {
+      document.getElementById("stay-missing").hidden = false;
+    } else {
+      document.title = hotel.name + " | Amalhood Hotel Living";
+      wrap.innerHTML =
+        '<div class="stay-detail">' +
+          '<div class="stay-detail__main">' +
+            '<figure class="stay-detail__photo">' +
+              '<img src="' + hotel.image + '" alt="Suite interior at ' + hotel.name + '">' +
+              '<figcaption>Sample listing</figcaption>' +
+            "</figure>" +
+            '<p class="stay-card__place">' + hotel.neighborhood + ", " + hotel.market + "</p>" +
+            "<h1>" + hotel.name + "</h1>" +
+            '<p class="lead">' + hotel.blurb + "</p>" +
+
+            "<h2 class=\"stay-detail__sub\">Room types</h2>" +
+            '<div class="room-list">' +
+              hotel.rooms.map((r) =>
+                '<article class="room-card">' +
+                  "<h3>" + r.name + "</h3>" +
+                  "<p>" + r.desc + "</p>" +
+                  '<p class="room-card__meta">Sleeps ' + r.sleeps + " &middot; " + money(r.rate) + " / month</p>" +
+                "</article>"
+              ).join("") +
+            "</div>" +
+
+            "<h2 class=\"stay-detail__sub\">Amenities</h2>" +
+            '<ul class="amenity-list">' +
+              hotel.amenities.map((a) => "<li>" + a + "</li>").join("") +
+            "</ul>" +
+          "</div>" +
+
+          '<aside class="booking-box" aria-label="Plan your stay">' +
+            '<p class="booking-box__avail">' + hotel.availability + "</p>" +
+            '<form id="booking-form">' +
+              '<label class="field"><span>Room type</span>' +
+                '<select name="room" id="room">' +
+                  hotel.rooms.map((r) => '<option value="' + r.id + '">' + r.name + " — " + money(r.rate) + "/mo</option>").join("") +
+                "</select>" +
+              "</label>" +
+              '<label class="field"><span>Check-in date</span>' +
+                '<input type="date" name="checkin" id="checkin" required>' +
+              "</label>" +
+              '<label class="field"><span>Length of stay</span>' +
+                '<select name="months" id="months">' +
+                  STAY_LENGTHS.map((s) => '<option value="' + s.months + '">' + s.label + "</option>").join("") +
+                "</select>" +
+              "</label>" +
+              '<div class="booking-box__row">' +
+                '<label class="field"><span>Adults</span>' +
+                  '<input type="number" name="adults" id="adults" min="1" max="6" value="1">' +
+                "</label>" +
+                '<label class="field"><span>Children</span>' +
+                  '<input type="number" name="children" id="children" min="0" max="6" value="0">' +
+                "</label>" +
+              "</div>" +
+
+              '<dl class="quote">' +
+                "<div><dt>Monthly rate</dt><dd id=\"q-rate\">—</dd></div>" +
+                "<div><dt>Check-out</dt><dd id=\"q-out\">—</dd></div>" +
+                "<div class=\"quote__total\"><dt>Estimated total</dt><dd id=\"q-total\">—</dd></div>" +
+              "</dl>" +
+              '<p class="quote__note">Estimate only. Taxes, parking, and any pet fees are confirmed in writing before you sign.</p>' +
+
+              '<button type="submit" class="btn btn-brass booking-box__cta">Apply for This Stay</button>' +
+              '<p class="booking-box__disclaimer">Your reservation is subject to guest approval and hotel availability.</p>' +
+            "</form>" +
+          "</aside>" +
+        "</div>";
+
+      const checkin = document.getElementById("checkin");
+      checkin.min = earliestCheckIn();
+      checkin.value = earliestCheckIn();
+
+      function currentRoom() {
+        return hotel.rooms.find((r) => r.id === document.getElementById("room").value);
+      }
+
+      function updateQuote() {
+        const room = currentRoom();
+        const months = Number(document.getElementById("months").value);
+        document.getElementById("q-rate").textContent = money(room.rate);
+        document.getElementById("q-out").textContent = prettyDate(addMonths(checkin.value, months));
+        document.getElementById("q-total").textContent = money(room.rate * months);
+      }
+
+      ["room", "months"].forEach((id) => document.getElementById(id).addEventListener("change", updateQuote));
+      checkin.addEventListener("change", updateQuote);
+      updateQuote();
+
+      document.getElementById("booking-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const room = currentRoom();
+        const months = Number(document.getElementById("months").value);
+        saveSelection({
+          hotelId: hotel.id,
+          hotelName: hotel.name,
+          market: hotel.market,
+          neighborhood: hotel.neighborhood,
+          roomId: room.id,
+          roomName: room.name,
+          rate: room.rate,
+          months: months,
+          checkIn: checkin.value,
+          checkOut: addMonths(checkin.value, months),
+          adults: Number(document.getElementById("adults").value),
+          children: Number(document.getElementById("children").value),
+          total: room.rate * months
+        });
+        location.href = "/apply.html";
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application received | Amalhood Hotel Living</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="site-top">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="logo">Amal<span>hood</span></a>
+        <nav class="nav-main" aria-label="Main">
+          <a href="/stays.html">Browse stays</a>
+          <a href="mailto:info@amalhood.com">Need help?</a>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <main class="request-page">
+    <div class="container request-wrap">
+      <ol class="progress-rail" id="progress"></ol>
+
+      <div class="contact-panel">
+        <p class="contact-panel__badge">Application received</p>
+        <h1>You're one step closer to your new home.</h1>
+        <p>Thank you for completing your guest application. Our team will review your application and notify you once a decision has been made. You can track your application status through your Amalhood account.</p>
+        <p class="reference-line" id="reference-line" hidden>Your reference number: <strong id="reference"></strong></p>
+        <div class="contact-actions">
+          <a href="/my-stays.html" class="btn btn-brass">View My Application</a>
+          <a href="/stays.html" class="btn btn-outline">Browse more stays</a>
+        </div>
+      </div>
+
+      <div class="whats-next">
+        <h2>What happens next</h2>
+        <ol class="next-list">
+          <li><strong>We review your application.</strong> Usually alongside the hotel, so the answer covers both approval and the room.</li>
+          <li><strong>Verification.</strong> If screening applies to your stay, you'll get a secure link directly from our verification partner — never a form on this site.</li>
+          <li><strong>Approval and agreement.</strong> Once you're approved we'll send the stay agreement to sign.</li>
+          <li><strong>Payment and check-in details.</strong> Your first month's payment confirms the reservation, and your check-in instructions follow straight after.</li>
+        </ol>
+        <p class="form-hint">Questions in the meantime? Email <a href="mailto:info@amalhood.com">info@amalhood.com</a> and quote your reference number.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      &copy; 2026 Amalhood. All rights reserved. &middot;
+      <a href="mailto:info@amalhood.com">info@amalhood.com</a>
+    </div>
+  </footer>
+
+  <script src="/js/booking.js"></script>
+  <script>
+    renderProgress(document.getElementById("progress"), 3);
+    const app = loadApplication();
+    if (app && app.reference) {
+      document.getElementById("reference").textContent = app.reference;
+      document.getElementById("reference-line").hidden = false;
+    }
+  </script>
+</body>
+</html>
